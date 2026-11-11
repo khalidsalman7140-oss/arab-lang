@@ -1,0 +1,66 @@
+{
+  "name": "arab-lang",
+  "displayName": "لغة عرب — Arab Programming Language",
+  "description": "دعم كامل للغة البرمجة العربية عرب: تلوين، إكمال تلقائي، فحص أخطاء، وتشغيل بزر ▶",
+  "version": "1.0.0",
+  "publisher": "arab-lang",
+  "license": "MIT",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Programming Languages", "Snippets", "Linters"],
+  "activationEvents": ["onLanguage:arab"],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "arab",
+        "aliases": ["Arab", "عرب"],
+        "extensions": [".arab"],
+        "configuration": "./language-configuration.json",
+        "icon": { "light": "./icons/arab.svg", "dark": "./icons/arab.svg" }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "arab",
+        "scopeName": "source.arab",
+        "path": "./syntaxes/arab.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      { "language": "arab", "path": "./snippets/arab.json" }
+    ],
+    "commands": [
+      { "command": "arab.run", "title": "عرب: تشغيل البرنامج ▶" },
+      { "command": "arab.check", "title": "عرب: فحص الأخطاء" }
+    ],
+    "menus": {
+      "editor/title/run": [
+        { "when": "editorLangId == arab", "command": "arab.run", "group": "navigation@1" }
+      ],
+      "editor/context": [
+        { "when": "editorLangId == arab", "command": "arab.run", "group": "arab@1" },
+        { "when": "editorLangId == arab", "command": "arab.check", "group": "arab@2" }
+      ]
+    },
+    "configuration": {
+      "title": "عرب",
+      "properties": {
+        "arab.executablePath": {
+          "type": "string",
+          "default": "",
+          "description": "المسار الكامل لمشغل عرب (arab). اتركه فارغًا إذا كان arab موجودًا في PATH"
+        },
+        "arab.pythonPath": {
+          "type": "string",
+          "default": "python3",
+          "description": "مسار بايثون المستخدم لتشغيل محرك عرب (يُستخدم كخيار احتياطي)"
+        },
+        "arab.enginePath": {
+          "type": "string",
+          "default": "",
+          "description": "المسار الكامل لملف arab.py في مجلد لغة عرب (خيار احتياطي إذا لم يكن arab في PATH)"
+        }
+      }
+    }
+  }
+}

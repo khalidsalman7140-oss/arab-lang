@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# مشغل لغة عرب — أنظمة Linux وmacOS
+سكربت="$(cd "$(dirname "$0")" && pwd)"
+exec python3 "$سكربت/../arab.py" "$@"
