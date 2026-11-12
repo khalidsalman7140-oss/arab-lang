@@ -1,22 +1,68 @@
+
 {
   "name": "arab-lang",
-  "displayName": "لغة عرب — Arab Programming Language",
-  "description": "دعم كامل للغة البرمجة العربية عرب: تلوين، إكمال تلقائي، فحص أخطاء، وتشغيل بزر ▶",
-  "version": "1.0.0",
-  "publisher": "arab-lang",
+  "displayName": "لغة عرب — ARAB",
+  "description": "لغة برمجة عربية مستقلة. اكتب برامجك بالعربية وشغّلها وافحص أخطاءها مباشرة داخل Visual Studio Code.",
+  "version": "1.0.2",
+  "publisher": "KhalidSalman",
   "license": "MIT",
-  "engines": { "vscode": "^1.80.0" },
-  "categories": ["Programming Languages", "Snippets", "Linters"],
-  "activationEvents": ["onLanguage:arab"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/khalidsalman7140-oss/arab-lang"
+  },
+  "homepage": "https://github.com/khalidsalman7140-oss/arab-lang",
+  "bugs": {
+    "url": "https://github.com/khalidsalman7140-oss/arab-lang/issues"
+  },
+  "keywords": [
+    "Arabic",
+    "Programming Language",
+    "Arab",
+    "Arabic Programming",
+    "عرب",
+    "يمن",
+    "لغة برمجة عربية"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Linters"
+  ],
+  "activationEvents": [
+    "onLanguage:arab"
+  ],
   "main": "./extension.js",
+  "files": [
+    "extension.js",
+    "language-configuration.json",
+    "syntaxes/**",
+    "snippets/**",
+    "icons/**",
+    "bin/**",
+    "LICENSE"
+  ],
   "contributes": {
     "languages": [
       {
         "id": "arab",
-        "aliases": ["Arab", "عرب"],
-        "extensions": [".arab"],
+        "aliases": [
+          "عرب",
+          "ARAB",
+          "لغة عرب"
+        ],
+        "extensions": [
+          ".يمن",
+          ".arab",
+          ".خالد"
+        ],
         "configuration": "./language-configuration.json",
-        "icon": { "light": "./icons/arab.svg", "dark": "./icons/arab.svg" }
+        "icon": {
+          "light": "./icons/arab.svg",
+          "dark": "./icons/arab.svg"
+        }
       }
     ],
     "grammars": [
@@ -27,40 +73,71 @@
       }
     ],
     "snippets": [
-      { "language": "arab", "path": "./snippets/arab.json" }
+      {
+        "language": "arab",
+        "path": "./snippets/arab.json"
+      }
     ],
     "commands": [
-      { "command": "arab.run", "title": "عرب: تشغيل البرنامج ▶" },
-      { "command": "arab.check", "title": "عرب: فحص الأخطاء" }
+      {
+        "command": "arab.run",
+        "title": "تشغيل برنامج عرب",
+        "category": "لغة عرب",
+        "icon": "$(play)"
+      },
+      {
+        "command": "arab.check",
+        "title": "فحص أخطاء برنامج عرب",
+        "category": "لغة عرب"
+      }
     ],
     "menus": {
-      "editor/title/run": [
-        { "when": "editorLangId == arab", "command": "arab.run", "group": "navigation@1" }
+      "editor/title": [
+        {
+          "when": "editorLangId == arab",
+          "command": "arab.run",
+          "group": "navigation@1"
+        },
+        {
+          "when": "editorLangId == arab",
+          "command": "arab.check",
+          "group": "navigation@2"
+        }
       ],
       "editor/context": [
-        { "when": "editorLangId == arab", "command": "arab.run", "group": "arab@1" },
-        { "when": "editorLangId == arab", "command": "arab.check", "group": "arab@2" }
+        {
+          "when": "editorLangId == arab",
+          "command": "arab.run",
+          "group": "arab@1"
+        },
+        {
+          "when": "editorLangId == arab",
+          "command": "arab.check",
+          "group": "arab@2"
+        }
       ]
     },
     "configuration": {
-      "title": "عرب",
+      "title": "إعدادات لغة عرب",
       "properties": {
         "arab.executablePath": {
           "type": "string",
           "default": "",
-          "description": "المسار الكامل لمشغل عرب (arab). اتركه فارغًا إذا كان arab موجودًا في PATH"
+          "description": "مسار المحرك التنفيذي الاختياري. يستخدم المحرك المضمّن تلقائياً عند توفره."
         },
         "arab.pythonPath": {
           "type": "string",
-          "default": "python3",
-          "description": "مسار بايثون المستخدم لتشغيل محرك عرب (يُستخدم كخيار احتياطي)"
+          "default": "python",
+          "description": "مسار Python المخصص لتطوير محرك اللغة فقط."
         },
         "arab.enginePath": {
           "type": "string",
           "default": "",
-          "description": "المسار الكامل لملف arab.py في مجلد لغة عرب (خيار احتياطي إذا لم يكن arab في PATH)"
+          "description": "مسار ملف arab.py المخصص لتطوير اللغة فقط."
         }
       }
     }
   }
 }
+
+
